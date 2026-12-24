@@ -1,0 +1,125 @@
+// Global base styles, typography defaults, and accessibility foundations.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--crm-color-surface);
+  color: var(--crm-color-on-surface);
+  font: var(--mat-sys-body-medium);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+h1 {
+  font: var(--mat-sys-headline-medium);
+  font-weight: 500;
+  color: var(--crm-color-on-surface);
+}
+
+h2 {
+  font: var(--mat-sys-title-large);
+  font-weight: 500;
+  color: var(--crm-color-on-surface);
+}
+
+h3 {
+  font: var(--mat-sys-title-medium);
+  color: var(--crm-color-on-surface);
+}
+
+p {
+  color: var(--crm-color-on-surface-variant);
+}
+
+a {
+  color: var(--crm-color-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    color: var(--crm-color-primary-hover);
+  }
+}
+
+code {
+  font-family: var(--crm-font-mono);
+  font-size: 0.875em;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// Clear, accessible keyboard focus ring across native interactive elements.
+// Material components use strong-focus-indicators configured in _theme.scss.
+:focus-visible {
+  outline: var(--crm-focus-ring-width) solid var(--crm-color-focus-ring);
+  outline-offset: var(--crm-focus-ring-offset);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+// Visually hidden until focused via keyboard; jumps directly to primary content.
+.skip-link {
+  position: fixed;
+  top: var(--crm-space-3);
+  left: var(--crm-space-3);
+  z-index: var(--crm-z-toast);
+  padding: var(--crm-space-2) var(--crm-space-4);
+  border-radius: var(--crm-radius-xs);
+  background-color: var(--crm-color-primary);
+  color: var(--crm-color-on-primary);
+  font: var(--mat-sys-label-large);
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform var(--crm-duration-fast) var(--crm-easing-standard);
+
+  &:focus,
+  &:focus-visible {
+    color: var(--crm-color-on-primary);
+    transform: translateY(0);
+    outline: var(--crm-focus-ring-width) solid var(--crm-color-on-surface);
+    outline-offset: var(--crm-focus-ring-offset);
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: var(--crm-focus-ring-width) solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

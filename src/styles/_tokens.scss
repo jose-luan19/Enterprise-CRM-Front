@@ -1,0 +1,95 @@
+// Global CSS custom property design tokens for LuanCRM.
+// Core palette, surface, typography, shape, and elevation values alias Angular Material's
+// --mat-sys-* tokens so custom styles stay synchronized with the active M3 theme.
+
+:root {
+  // Surfaces and neutral text (WCAG AA+ on light M3 azure theme)
+  --crm-color-surface: var(--mat-sys-surface);
+  --crm-color-surface-container-lowest: var(--mat-sys-surface-container-lowest);
+  --crm-color-surface-container-low: var(--mat-sys-surface-container-low);
+  --crm-color-surface-container: var(--mat-sys-surface-container);
+  --crm-color-surface-container-high: var(--mat-sys-surface-container-high);
+  --crm-color-on-surface: var(--mat-sys-on-surface);
+  --crm-color-on-surface-variant: var(--mat-sys-on-surface-variant);
+  --crm-color-outline: var(--mat-sys-outline);
+  --crm-color-outline-variant: var(--mat-sys-outline-variant);
+
+  // Brand and interactive colors
+  --crm-color-primary: var(--mat-sys-primary);
+  --crm-color-on-primary: var(--mat-sys-on-primary);
+  --crm-color-primary-container: var(--mat-sys-primary-container);
+  --crm-color-on-primary-container: var(--mat-sys-on-primary-container);
+  --crm-color-primary-hover: #00458f;
+  --crm-color-secondary: var(--mat-sys-secondary);
+  --crm-color-on-secondary: var(--mat-sys-on-secondary);
+
+  // Semantic status colors (verified >= 4.5:1 text contrast on white and surface)
+  --crm-color-success: #146c2e;
+  --crm-color-on-success: #ffffff;
+  --crm-color-success-container: #d7f5dc;
+  --crm-color-on-success-container: #0c4f21;
+
+  --crm-color-warning: #8a5300;
+  --crm-color-on-warning: #ffffff;
+  --crm-color-warning-container: #ffefc2;
+  --crm-color-on-warning-container: #5c3600;
+
+  --crm-color-info: #005c99;
+  --crm-color-on-info: #ffffff;
+  --crm-color-info-container: #d6ecff;
+  --crm-color-on-info-container: #003e6b;
+
+  --crm-color-danger: var(--mat-sys-error);
+  --crm-color-on-danger: var(--mat-sys-on-error);
+  --crm-color-danger-container: var(--mat-sys-error-container);
+  --crm-color-on-danger-container: var(--mat-sys-on-error-container);
+
+  // Focus indicator tokens (>= 3:1 against light surfaces and containers)
+  --crm-color-focus-ring: var(--mat-sys-primary);
+  --crm-focus-ring-width: 2px;
+  --crm-focus-ring-offset: 2px;
+
+  // Spacing scale (4px grid)
+  --crm-space-1: 0.25rem;
+  --crm-space-2: 0.5rem;
+  --crm-space-3: 0.75rem;
+  --crm-space-4: 1rem;
+  --crm-space-5: 1.25rem;
+  --crm-space-6: 1.5rem;
+  --crm-space-8: 2rem;
+  --crm-space-10: 2.5rem;
+  --crm-space-12: 3rem;
+  --crm-space-16: 4rem;
+
+  // Border radii
+  --crm-radius-xs: var(--mat-sys-corner-extra-small);
+  --crm-radius-sm: var(--mat-sys-corner-small);
+  --crm-radius-md: var(--mat-sys-corner-medium);
+  --crm-radius-lg: var(--mat-sys-corner-large);
+  --crm-radius-full: var(--mat-sys-corner-full);
+
+  // Typography
+  --crm-font-sans: Roboto, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --crm-font-mono: ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, monospace;
+
+  // Elevation
+  --crm-shadow-none: var(--mat-sys-level0);
+  --crm-shadow-sm: var(--mat-sys-level1);
+  --crm-shadow-md: var(--mat-sys-level2);
+  --crm-shadow-lg: var(--mat-sys-level3);
+
+  // Layout
+  --crm-content-max-width: 75rem;
+  --crm-page-padding: clamp(var(--crm-space-4), 3vw, var(--crm-space-8));
+
+  // Motion
+  --crm-duration-fast: 150ms;
+  --crm-duration-normal: 200ms;
+  --crm-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  // Layering (aligned with Angular CDK overlay container z-index of 1000)
+  --crm-z-base: 0;
+  --crm-z-sticky: 100;
+  --crm-z-overlay: 1000;
+  --crm-z-toast: 1100;
+}

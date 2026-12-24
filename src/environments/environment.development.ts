@@ -1,0 +1,19 @@
+import { AppConfig } from '@core/config/app-config';
+
+/**
+ * Development environment defaults.
+ * Uses relative paths so a dev proxy can keep cookies and antiforgery tokens same-origin.
+ * Exact authority, client ID, and scopes must be confirmed against the backend contract.
+ */
+export const environment: AppConfig = {
+  production: false,
+  apiBaseUrl: '/api',
+  authBaseUrl: '',
+  oidc: {
+    authority: 'http://localhost:4200',
+    clientId: '',
+    redirectUri: 'http://localhost:4200/auth/callback',
+    postLogoutRedirectUri: 'http://localhost:4200/',
+    scope: 'openid profile email',
+  },
+};
