@@ -19,6 +19,18 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, enterprise-crm-angular');
+    expect(compiled.querySelector('h1')?.textContent).toContain('LuanCRM');
+  });
+
+  it('should render an accessible skip link targeting the main landmark', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const skipLink = compiled.querySelector('a.skip-link') as HTMLAnchorElement | null;
+    const main = compiled.querySelector('main#main-content') as HTMLElement | null;
+
+    expect(skipLink?.getAttribute('href')).toBe('#main-content');
+    expect(main).not.toBeNull();
+    expect(main?.getAttribute('tabindex')).toBe('-1');
   });
 });
