@@ -10,10 +10,10 @@ export const environment: AppConfig = {
   apiBaseUrl: '/api',
   authBaseUrl: '',
   oidc: {
-    authority: 'http://localhost:4200',
-    clientId: '',
-    redirectUri: 'http://localhost:4200/auth/callback',
-    postLogoutRedirectUri: 'http://localhost:4200/',
-    scope: 'openid profile email',
+    authority: 'https://localhost:8080/',
+    clientId: 'enterprise-crm-angular',
+    redirectUri: 'https://localhost:4200/auth/callback',
+    postLogoutRedirectUri: 'https://localhost:4200/',
+    scope: 'openid profile email offline_access crm_api',
   },
 };
