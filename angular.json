@@ -80,7 +80,8 @@
               "buildTarget": "enterprise-crm-angular:build:production"
             },
             "development": {
-              "buildTarget": "enterprise-crm-angular:build:development"
+              "buildTarget": "enterprise-crm-angular:build:development",
+              "ssl": true
             }
           },
           "defaultConfiguration": "development"

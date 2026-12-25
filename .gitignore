@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+src/**/dist/
 /tmp
 /out-tsc
 /bazel-out
@@ -42,3 +43,9 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Local HTTPS certificates
+certs/
+*.pem
+*.key
+*.pfx
