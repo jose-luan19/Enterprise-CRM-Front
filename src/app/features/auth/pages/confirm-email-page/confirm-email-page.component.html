@@ -1,0 +1,27 @@
+<main class="confirmation-page">
+  <section class="confirmation-card" aria-labelledby="confirmation-title">
+    <div class="confirmation-mark" [class.confirmation-mark--failed]="state() === 'failed'" aria-hidden="true">
+      @if (state() === 'checking') {
+        <span class="button-spinner"></span>
+      } @else if (state() === 'confirmed') {
+        ✓
+      } @else {
+        !
+      }
+    </div>
+    <p class="confirmation-eyebrow">Luan CRM</p>
+    <h1 id="confirmation-title">
+      @if (state() === 'checking') {
+        Confirming your email
+      } @else if (state() === 'confirmed') {
+        Email confirmed
+      } @else {
+        Confirmation failed
+      }
+    </h1>
+    <p class="confirmation-message" role="status" aria-live="polite">{{ message() }}</p>
+    @if (state() !== 'checking') {
+      <a class="confirmation-link" routerLink="/login">Return to sign in</a>
+    }
+  </section>
+</main>

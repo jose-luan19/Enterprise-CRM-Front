@@ -3,12 +3,12 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { AppConfig, provideAppConfig } from '@core/config/app-config';
 import { provideHttpFoundation } from '@core/http/http-providers';
-import { ANTIFORGERY_HEADER_NAME } from '@core/security/antiforgery/antiforgery.service';
+import { ANTIFORGERY_HEADER_NAME } from '@features/auth/services/security/antiforgery.service';
 import { ConfirmEmailRequest } from '@features/auth/models/confirm-email-request';
 import { LoginRequest } from '@features/auth/models/login-request';
 import { RegisterRequest } from '@features/auth/models/register-request';
 import { ResendEmailConfirmationRequest } from '@features/auth/models/resend-email-confirmation-request';
-import { AuthenticationService } from '@features/auth/services/authentication.service';
+import { AuthenticationService } from '@features/auth/services/authentication/authentication.service';
 
 describe('AuthenticationService', () => {
   const mockConfig: AppConfig = {
@@ -146,7 +146,7 @@ describe('AuthenticationService', () => {
     expect(loggedOut).toBe(true);
   });
 
-  it('confirms email without antiforgery header or credentials', () => {
+  it('confirms email without antiforgery and includes credentials for a possible sign-in cookie', () => {
     const payload: ConfirmEmailRequest = {
       userId: '11111111-1111-1111-1111-111111111111',
       token: 'confirmation-token',
@@ -162,7 +162,7 @@ describe('AuthenticationService', () => {
     const req = httpMock.expectOne('https://auth.example.test/Authentication/confirm-email');
     expect(req.request.method).toBe('POST');
     expect(req.request.body).toEqual(payload);
-    expect(req.request.withCredentials).toBe(false);
+    expect(req.request.withCredentials).toBe(true);
     expect(req.request.headers.has(ANTIFORGERY_HEADER_NAME)).toBe(false);
     req.flush(null, { status: 204, statusText: 'No Content' });
 

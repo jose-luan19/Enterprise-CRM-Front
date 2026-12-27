@@ -3,7 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { TestBed } from '@angular/core/testing';
 import { AppConfig, provideAppConfig } from '@core/config/app-config';
 import { provideHttpFoundation } from '@core/http/http-providers';
-import { AntiforgeryService } from '@core/security/antiforgery/antiforgery.service';
+import { AntiforgeryService } from '@features/auth/services/security/antiforgery.service';
 
 describe('AntiforgeryService', () => {
   const mockConfig: AppConfig = {

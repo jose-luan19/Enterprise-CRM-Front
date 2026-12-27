@@ -3,11 +3,12 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "ng serve",
-      "type": "chrome",
+      "name": "Angular UI (HTTPS)",
+      "type": "pwa-chrome",
       "request": "launch",
-      "preLaunchTask": "npm: start",
-      "url": "http://localhost:4200/"
+      "url": "https://localhost:4200/login",
+      "webRoot": "${workspaceFolder}",
+      "sourceMaps": true
     },
     {
       "name": "ng test",
