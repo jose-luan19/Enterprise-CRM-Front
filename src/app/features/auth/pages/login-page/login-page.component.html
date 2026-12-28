@@ -48,6 +48,9 @@
             Sign out
           }
         </button>
+        @if (errorMessage(); as message) {
+          <p class="form-error" role="alert">{{ message }}</p>
+        }
       } @else {
         <form class="login-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="field">

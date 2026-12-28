@@ -159,4 +159,64 @@ describe('AntiforgeryService', () => {
 
     expect(nextToken).toBe('token-b');
   });
+
+  it('sends protected POSTs with the antiforgery header and credentials', () => {
+    let completed = false;
+    service.postProtected<void>('https://auth.example.test/Authentication/logout', null).subscribe({
+      complete: () => (completed = true),
+    });
+    httpMock.expectOne('https://auth.example.test/Authentication/antiforgery')
+      .flush({ requestToken: 'csrf-post' });
+    const post = httpMock.expectOne('https://auth.example.test/Authentication/logout');
+    expect(post.request.method).toBe('POST');
+    expect(post.request.withCredentials).toBe(true);
+    expect(post.request.headers.get('X-CSRF-TOKEN')).toBe('csrf-post');
+    post.flush(null, { status: 204, statusText: 'No Content' });
+    expect(completed).toBe(true);
+  });
+
+  it('refreshes and retries once after an antiforgery rejection', () => {
+    service.postProtected<void>('https://auth.example.test/Authentication/logout', null).subscribe();
+    httpMock.expectOne('https://auth.example.test/Authentication/antiforgery')
+      .flush({ requestToken: 'csrf-old' });
+    httpMock.expectOne('https://auth.example.test/Authentication/logout')
+      .flush('Bad Request', { status: 400, statusText: 'Bad Request' });
+    httpMock.expectOne('https://auth.example.test/Authentication/antiforgery')
+      .flush({ requestToken: 'csrf-fresh' });
+    const retry = httpMock.expectOne('https://auth.example.test/Authentication/logout');
+    expect(retry.request.headers.get('X-CSRF-TOKEN')).toBe('csrf-fresh');
+    retry.flush(null, { status: 204, statusText: 'No Content' });
+  });
+
+  it('does not retry validation errors that contain an errors object', () => {
+    let receivedError: unknown;
+    service.postProtected<void>('https://auth.example.test/Authentication/register', {}).subscribe({
+      error: (error) => (receivedError = error),
+    });
+    httpMock.expectOne('https://auth.example.test/Authentication/antiforgery')
+      .flush({ requestToken: 'csrf-register' });
+    httpMock.expectOne('https://auth.example.test/Authentication/register')
+      .flush({ errors: { Email: ['Invalid email.'] } }, { status: 400, statusText: 'Bad Request' });
+
+    expect(httpMock.match('https://auth.example.test/Authentication/antiforgery')).toHaveLength(0);
+    expect(receivedError).toBeInstanceOf(HttpErrorResponse);
+  });
+
+  it('clears a stale token after the single retry is rejected', () => {
+    service.postProtected<void>('https://auth.example.test/Authentication/logout', null).subscribe({ error: () => undefined });
+    httpMock.expectOne('https://auth.example.test/Authentication/antiforgery')
+      .flush({ requestToken: 'csrf-old' });
+    httpMock.expectOne('https://auth.example.test/Authentication/logout')
+      .flush('Bad Request', { status: 400, statusText: 'Bad Request' });
+    httpMock.expectOne('https://auth.example.test/Authentication/antiforgery')
+      .flush({ requestToken: 'csrf-new' });
+    httpMock.expectOne('https://auth.example.test/Authentication/logout')
+      .flush('Bad Request', { status: 400, statusText: 'Bad Request' });
+
+    let nextToken: string | undefined;
+    service.getToken().subscribe((token) => (nextToken = token));
+    httpMock.expectOne('https://auth.example.test/Authentication/antiforgery')
+      .flush({ requestToken: 'csrf-recovered' });
+    expect(nextToken).toBe('csrf-recovered');
+  });
 });

@@ -87,7 +87,23 @@
           "defaultConfiguration": "development"
         },
         "test": {
-          "builder": "@angular/build:unit-test"
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "coverage": true,
+            "coverageExclude": [
+              "src/**/*.spec.ts",
+              "src/**/models/**/*.ts",
+              "src/**/interfaces/**/*.ts",
+              "src/environments/**/*.ts"
+            ],
+            "coverageReporters": ["text-summary", "html", "lcov"],
+            "coverageThresholds": {
+              "statements": 75,
+              "branches": 75,
+              "functions": 75,
+              "lines": 75
+            }
+          }
         }
       }
     }

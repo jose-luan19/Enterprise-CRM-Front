@@ -94,6 +94,42 @@ describe('AuthenticationService', () => {
     expect((receivedError as HttpErrorResponse).status).toBe(401);
   });
 
+  it('gets the current user with credentials', () => {
+    let receivedUser: unknown;
+
+    service.getCurrentUser().subscribe({
+      next: (user) => (receivedUser = user),
+    });
+
+    const req = httpMock.expectOne('https://auth.example.test/Authentication/me');
+    expect(req.request.method).toBe('GET');
+    expect(req.request.withCredentials).toBe(true);
+    req.flush({
+      id: 'user-1',
+      email: 'user@example.test',
+      name: 'User',
+      roles: [],
+      userType: 'Member',
+    });
+
+    expect(receivedUser).toEqual({
+      id: 'user-1',
+      email: 'user@example.test',
+      name: 'User',
+      roles: [],
+      userType: 'Member',
+    });
+  });
+
+  it('builds external login URLs with the login return path', () => {
+    expect(service.getExternalLoginUrl('Google')).toBe(
+      'https://auth.example.test/ExternalAuthentication/Google?returnUrl=%2Flogin',
+    );
+    expect(service.getExternalLoginUrl('GitHub')).toBe(
+      'https://auth.example.test/ExternalAuthentication/GitHub?returnUrl=%2Flogin',
+    );
+  });
+
   it('registers with antiforgery header, credentials, and exact payload on 204', () => {
     const payload: RegisterRequest = {
       firstName: 'Luan',
